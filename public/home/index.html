@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RingHer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%275.5%27 fill=%27none%27 stroke=%27%2370b0fa%27 stroke-width=%272%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./home.css">
+  <script type="module" src="./home.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">RingHer</div>
+    <div class="topbar-tools">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+        <input id="search" type="search" placeholder="Search projects" autocomplete="off" spellcheck="false" aria-label="Search projects">
+      </label>
+      <label class="sort">
+        <span class="sr-only">Sort by</span>
+        <select id="sort" aria-label="Sort by">
+          <option value="updated">Last edited</option>
+          <option value="name">Name</option>
+          <option value="created">Date created</option>
+        </select>
+      </label>
+      <button id="render-all" class="btn" type="button" title="Make the Blender final render for every project, one after another">Render all</button>
+      <button id="new-project" class="btn btn-primary" type="button" title="New project (Cmd+N)">New project</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="note" class="note" hidden>Projects need the RingHer Mac app.</p>
+
+    <section id="render-summary" class="render-summary" role="status" aria-live="polite" hidden>
+      <div class="render-summary-head">
+        <p id="render-summary-line" class="render-summary-line"></p>
+        <button id="render-summary-close" class="link-btn" type="button">Dismiss</button>
+      </div>
+      <ul id="render-summary-list" class="render-summary-list"></ul>
+    </section>
+
+    <div id="skeleton" class="grid skeleton" aria-hidden="true" hidden></div>
+
+    <section id="recent-section" class="section" hidden>
+      <h2 class="section-title">Recent</h2>
+      <div id="recent-grid" class="grid grid-recent" role="list"></div>
+    </section>
+
+    <section id="all-section" class="section" hidden>
+      <h2 class="section-title">All projects <span id="all-count" class="count"></span></h2>
+      <div id="all-grid" class="grid" role="list"></div>
+      <p id="no-results" class="no-results" hidden>No projects match your search.</p>
+    </section>
+
+    <section id="empty" class="empty" hidden>
+      <div class="dropzone">
+        <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="28" rx="4"/><circle cx="18" cy="20" r="3"/><path d="M9 34l10-9 7 6 5-4 8 7"/></svg>
+        <p class="dropzone-title">Drop a hand photo here, or <button id="empty-new" class="link-btn" type="button">New project</button></p>
+        <p class="dropzone-sub">PNG, JPG, WebP or HEIC</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-num">1</span><span>Add a photo.</span></li>
+        <li><span class="step-num">2</span><span>Mark the finger: base knuckle, first joint, thumb side.</span></li>
+        <li><span class="step-num">3</span><span>Fit the ring and render.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <div id="menu" class="menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-action="open">Open</button>
+    <button type="button" role="menuitem" data-action="rename">Rename</button>
+    <button type="button" role="menuitem" data-action="render">Render</button>
+    <button type="button" role="menuitem" data-action="render-finishes">Render all finishes</button>
+    <button type="button" role="menuitem" data-action="duplicate">Duplicate</button>
+    <button type="button" role="menuitem" data-action="finder">Show in Finder</button>
+    <div class="menu-sep" role="separator"></div>
+    <button type="button" role="menuitem" data-action="delete" class="danger">Delete</button>
+  </div>
+
+  <div id="dialog-backdrop" class="backdrop" hidden>
+    <div id="dialog" class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+      <h3 id="dialog-title" class="dialog-title"></h3>
+      <p id="dialog-body" class="dialog-body">You can restore it from the Trash in Finder.</p>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="btn" type="button">Cancel</button>
+        <button id="dialog-confirm" class="btn btn-danger" type="button">Move to Trash</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-overlay-inner">
+      <p class="drop-overlay-title">Drop photos to start new projects</p>
+      <p class="drop-overlay-sub">One project for each photo</p>
+    </div>
+  </div>
+</body>
+</html>

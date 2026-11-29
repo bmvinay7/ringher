@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "canvas_mm": {
+  "x": [
+   -3.5,
+   3.5
+  ],
+  "y": [
+   -4.5,
+   4.5
+  ]
+ },
+ "white_linear": 0.8,
+ "lookup": "column = (x - x0)/(x1 - x0), row from top = (y1 - y)/(y1 - y0), ring-local mm; image right = +X, image top = +Y (away from the side marker)",
+ "screens": [
+  {
+   "id": "sample-clock",
+   "label": "Sample clock",
+   "file": "sample-clock.png",
+   "source": "drawn by pipeline/assets/ui/bake_ui.py (plain shapes, no outside asset)",
+   "size": [
+    350,
+    450
+   ]
+  }
+ ]
+}

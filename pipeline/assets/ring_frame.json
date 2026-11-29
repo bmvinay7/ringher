@@ -1,0 +1,51 @@
+{
+ "version": 1,
+ "source": "sample_ring.glb",
+ "frame": "hole axis X, screen faces +Z, side marker on -Y, millimetres",
+ "hole_centre_mm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "inner_diameter_mm": 18.1324,
+ "outer_radius_mm": 10.9,
+ "band_half_width_mm": 3.2,
+ "reach_mm": 13.7193,
+ "side_marker_mm": [
+  0.0,
+  -10.9,
+  0.0
+ ],
+ "probe_mm": [
+  0.0,
+  0.0,
+  15.5
+ ],
+ "head_end_deg": 40.0,
+ "band_start_deg": 65.0,
+ "has_screen": true,
+ "screen": {
+  "bounds_mm": [
+   [
+    -3.5,
+    -4.5
+   ],
+   [
+    3.5,
+    4.5
+   ]
+  ],
+  "top_min_z_mm": 12.26,
+  "centre_mm": [
+   0.0,
+   0.0,
+   12.5
+  ]
+ },
+ "parts": {
+  "ring_band": 1,
+  "ring_bezel": 1,
+  "ring_glass": 1,
+  "ring_liner": 1
+ }
+}

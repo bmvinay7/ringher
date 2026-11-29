@@ -1,0 +1,116 @@
+[
+ {
+  "i": 0,
+  "name": "ring_band",
+  "mat": "ring_band",
+  "part": "ring_band",
+  "has_n": true,
+  "pbr": {
+   "baseColorFactor": [
+    0.8999999761581421,
+    0.8999999761581421,
+    0.8999999761581421,
+    1
+   ],
+   "roughnessFactor": 0.11999999731779099
+  },
+  "bbox_mm": [
+   [
+    -3.2,
+    -10.9,
+    -10.9
+   ],
+   [
+    3.2,
+    10.9,
+    10.9
+   ]
+  ]
+ },
+ {
+  "i": 1,
+  "name": "ring_bezel",
+  "mat": "ring_bezel",
+  "part": "ring_bezel",
+  "has_n": true,
+  "pbr": {
+   "baseColorFactor": [
+    0.8999999761581421,
+    0.8999999761581421,
+    0.8999999761581421,
+    1
+   ],
+   "roughnessFactor": 0.11999999731779099
+  },
+  "bbox_mm": [
+   [
+    -4.2,
+    -5.2,
+    9.2297
+   ],
+   [
+    4.2,
+    5.2,
+    12.4
+   ]
+  ]
+ },
+ {
+  "i": 2,
+  "name": "ring_glass",
+  "mat": "ring_glass",
+  "part": "ring_glass",
+  "has_n": true,
+  "pbr": {
+   "baseColorFactor": [
+    0.004000000189989805,
+    0.004000000189989805,
+    0.004000000189989805,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.029999999329447746
+  },
+  "bbox_mm": [
+   [
+    -3.5,
+    -4.5,
+    12.02
+   ],
+   [
+    3.5,
+    4.5,
+    12.5
+   ]
+  ]
+ },
+ {
+  "i": 3,
+  "name": "ring_liner",
+  "mat": "ring_liner",
+  "part": "ring_liner",
+  "has_n": true,
+  "pbr": {
+   "baseColorFactor": [
+    0.029999999329447746,
+    0.029999999329447746,
+    0.02800000086426735,
+    1
+   ],
+   "metallicFactor": 0,
+   "roughnessFactor": 0.30000001192092896
+  },
+  "bbox_mm": [
+   [
+    -2.95,
+    -9.2462,
+    -9.2462
+   ],
+   [
+    2.95,
+    9.2462,
+    9.2462
+   ]
+  ]
+ }
+]

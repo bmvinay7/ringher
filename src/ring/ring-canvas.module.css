@@ -1,0 +1,224 @@
+.root {
+  position: absolute;
+  inset: 0;
+}
+
+/* Ring, shadow, screen, final render, gizmo and marks. Hidden (still mounted) during compare. */
+.ringLayers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ringLayersHidden {
+  visibility: hidden;
+}
+
+.layer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.capture {
+  pointer-events: all;
+  cursor: crosshair;
+  fill: transparent;
+}
+
+.halo {
+  fill: none;
+  stroke: rgb(0 0 0 / 55%);
+  stroke-linecap: round;
+}
+
+.line {
+  fill: none;
+  stroke: var(--link, #3b82f6);
+  stroke-linecap: round;
+}
+
+.handle {
+  pointer-events: all;
+  cursor: grab;
+  fill: #fff;
+  stroke: var(--link, #3b82f6);
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.thumb {
+  fill: var(--link, #3b82f6);
+  stroke: #fff;
+}
+
+.final {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Detected hand: a faint dot on the index finger. A click puts a ring there. */
+.handDot {
+  pointer-events: all;
+  cursor: pointer;
+  fill: rgb(255 255 255 / 55%);
+  stroke: var(--link, #3b82f6);
+  opacity: 0.55;
+  transition: opacity 120ms ease-out;
+}
+
+.handDot:hover {
+  fill: rgb(255 255 255 / 90%);
+  opacity: 1;
+}
+
+/* Ring selection: an invisible hit area, a dashed outline when selected. */
+.ringHit {
+  pointer-events: all;
+  cursor: move;
+  fill: transparent;
+  stroke: transparent;
+}
+
+.ringHit:hover {
+  stroke: rgb(255 255 255 / 55%);
+}
+
+.ringSelected {
+  pointer-events: all;
+  cursor: move;
+  fill: transparent;
+  stroke: var(--link, #3b82f6);
+}
+
+.resize {
+  cursor: nwse-resize;
+}
+
+/* KeyShot-style rotation rings: X red (Roll), Y green (Tilt), Z blue (Twist), view ring white. */
+.axisGroup {
+  pointer-events: none;
+}
+
+.axisLine {
+  fill: none;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.axisGroup:hover .axisLine {
+  opacity: 1;
+  filter: drop-shadow(0 0 2px rgb(255 255 255 / 70%));
+}
+
+.axisX {
+  stroke: #e5484d;
+}
+
+.axisY {
+  stroke: #30a46c;
+}
+
+.axisZ {
+  stroke: #3b82f6;
+}
+
+.viewRing {
+  fill: none;
+  stroke: rgb(255 255 255 / 70%);
+  pointer-events: none;
+}
+
+.axisHit {
+  fill: none;
+  stroke: transparent;
+  pointer-events: stroke;
+  cursor: grab;
+}
+
+.axisHit:active {
+  cursor: grabbing;
+}
+
+/* Quiet marks check: a suspicious line or mark turns amber, with a hover tooltip. */
+.lineWarn {
+  stroke: #f5a524;
+  pointer-events: stroke;
+  cursor: help;
+}
+
+.handleWarn {
+  stroke: #f5a524;
+}
+
+.thumbWarn {
+  fill: #f5a524;
+  stroke: #fff;
+}
+
+/* Screen label handles (KeyShot-style): label quad on the glass, corner scale, rotate knob. */
+.labelGroup {
+  pointer-events: none;
+}
+
+.labelBack {
+  opacity: 0.45;
+}
+
+.labelGlass {
+  fill: none;
+  stroke: rgb(255 255 255 / 60%);
+  pointer-events: none;
+}
+
+.labelBody {
+  pointer-events: all;
+  cursor: move;
+  fill: rgb(59 130 246 / 8%);
+  stroke: var(--link, #3b82f6);
+}
+
+.labelBody:hover {
+  fill: rgb(59 130 246 / 14%);
+}
+
+.labelStem {
+  stroke: var(--link, #3b82f6);
+  pointer-events: none;
+}
+
+.labelCross {
+  fill: none;
+  stroke: rgb(255 255 255 / 85%);
+  pointer-events: none;
+}
+
+.labelCornerA {
+  cursor: nwse-resize;
+}
+
+.labelCornerB {
+  cursor: nesw-resize;
+}
+
+.labelRotate {
+  cursor: grab;
+}
+
+.labelRotate:active {
+  cursor: grabbing;
+}

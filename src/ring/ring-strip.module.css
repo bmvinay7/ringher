@@ -1,0 +1,53 @@
+/* Ring chips: the same quiet style as the compare and look bar, beside it. */
+.strip {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid color-mix(in oklab, var(--foreground, #222) 14%, transparent);
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--background, #fff) 82%, transparent);
+  backdrop-filter: blur(6px);
+  opacity: 0.45;
+  transition: opacity 120ms ease-out;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.strip:hover,
+.strip:focus-within {
+  opacity: 1;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foreground, #222);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chip:hover {
+  background: color-mix(in oklab, var(--foreground, #222) 9%, transparent);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--link, #3b82f6);
+  outline-offset: 1px;
+}
+
+.chip[data-state="on"],
+.chip[data-state="on"]:hover {
+  background: var(--link, #3b82f6);
+  color: #fff;
+  font-weight: 600;
+}
